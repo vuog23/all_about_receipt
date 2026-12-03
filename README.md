@@ -137,16 +137,19 @@ Chức năng trích xuất đầy đủ có thể gửi ảnh hóa đơn và ph�
 
 ## Triển khai web trên Vercel
 
-1. Tạo ảnh container OCR cho máy Linux x86-64. Quá trình build tải sẵn mô hình; dịch vụ nạp mô hình trước khi nhận yêu cầu.
+Vercel dùng [Container Runtime](https://vercel.com/docs/functions/runtimes/container) để chạy FastAPI và PaddleOCR trong cùng một container. [Dockerfile.vercel](Dockerfile.vercel) tải mô hình khi build và chứa các thư viện hệ thống cần thiết. Tiến trình nạp mô hình khi quét lần đầu.
+
+1. Trong Vercel, chọn framework **Container** và bật **Fluid Compute**. Đặt `PORT=8000`, `APP_ORIGIN` theo tên miền HTTPS của ứng dụng, `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RECEIPT_DRAFT_SECRET`, `OPENAI_API_KEY` và `TYPESAFE_API_KEY`. Thêm URL callback tương ứng trong Supabase. Dùng cùng một giá trị `RECEIPT_DRAFT_SECRET` cho mọi phiên bản chạy trong cùng môi trường.
+   Nếu Vercel yêu cầu bật Large Functions cho dự án hiện có, đặt `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` cho môi trường đang triển khai. [Large Functions](https://vercel.com/changelog/vercel-functions-can-now-be-up-to-5-gb-in-package-size)
+2. Triển khai bản Preview và thử đăng nhập, quét một hóa đơn và chia tiền trước khi triển khai Production. Bản Vercel giới hạn ảnh tải lên ở mức 4.000.000 byte. Trình duyệt thử nén ảnh JPEG khi ảnh vượt ngưỡng. Mỗi tiến trình xử lý một yêu cầu quét tại một thời điểm. [Giới hạn Vercel Functions](https://vercel.com/docs/functions/limitations)
+3. Kiểm thử bản container trên Docker nếu cần. Dùng một tệp cấu hình môi trường thử nghiệm chứa các biến ở trên.
 
    ```powershell
-   docker build --platform linux/amd64 -f Dockerfile.ocr -t receipt-ocr .
+   docker build --platform linux/amd64 -f Dockerfile.vercel -t receipt-vercel .
+   docker run --rm -p 8000:8000 --env-file .env receipt-vercel
    ```
 
-2. Đưa container lên máy chủ có HTTPS, chuyển yêu cầu vào cổng `8001`, cho phép yêu cầu phân tích chờ tối đa 180 giây và dùng `GET /health` để kiểm tra sẵn sàng. Cấu hình `RECEIPT_WORKER_TOKEN`, `OPENAI_API_KEY` và `TYPESAFE_API_KEY` trên dịch vụ OCR.
-3. Triển khai [app.py](app.py) trên Vercel với [vercel.json](vercel.json) và [requirements.txt](requirements.txt). Bật Fluid compute và đặt `RECEIPT_WORKER_URL` cùng `RECEIPT_WORKER_TOKEN` trùng với token của dịch vụ OCR. Đặt các biến Supabase, `DATABASE_URL`, `APP_ORIGIN`, `RECEIPT_DRAFT_SECRET` và `OPENAI_API_KEY` cho web. Dùng một tên miền HTTPS ổn định và thêm URL callback tương ứng vào Supabase.
-
-Bản Vercel giới hạn ảnh tải lên ở mức 4.000.000 byte. Trình duyệt thử nén ảnh JPEG khi ảnh vượt ngưỡng. Mỗi tiến trình OCR xử lý một yêu cầu quét tại một thời điểm. [FastAPI trên Vercel](https://vercel.com/docs/frameworks/backend/fastapi) · [Giới hạn Vercel Functions](https://vercel.com/docs/functions/limitations)
+Nếu triển khai dịch vụ OCR riêng cho môi trường khác, dùng [Dockerfile.ocr](Dockerfile.ocr) trên cổng `8001` và đường dẫn kiểm tra `/health`. Đặt `RECEIPT_WORKER_URL` trên bản web, dùng cùng `RECEIPT_WORKER_TOKEN` ở hai phía và cấu hình các khóa API trên dịch vụ OCR.
 
 ## Cấu trúc thư mục
 

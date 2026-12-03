@@ -87,10 +87,11 @@ def create_app(
     openai_key = setting("OPENAI_API_KEY", openai_key)
     if extraction_settings is None:
         extraction_settings = ExtractionSettings.from_settings({**settings, **os.environ})
-    vercel = os.environ.get("VERCEL") == "1"
-    worker_url = setting("RECEIPT_WORKER_URL", None)
+    bundled_ocr = os.environ.get("RECEIPT_OCR_IN_PROCESS") == "1"
+    vercel = bundled_ocr or os.environ.get("VERCEL") == "1"
+    worker_url = "" if bundled_ocr else setting("RECEIPT_WORKER_URL", None)
     draft_secret = setting("RECEIPT_DRAFT_SECRET", None)
-    if vercel and not worker_url:
+    if vercel and not bundled_ocr and not worker_url:
         raise ValueError("Set RECEIPT_WORKER_URL for deployments on Vercel.")
     if vercel and not draft_secret:
         raise ValueError("Set a shared RECEIPT_DRAFT_SECRET for deployments on Vercel.")

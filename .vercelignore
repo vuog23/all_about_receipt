@@ -11,6 +11,4 @@ notebooks/
 supabase/
 test/
 Dockerfile.ocr
-.dockerignore
-requirements/ocr.txt
 requirements/dev.txt

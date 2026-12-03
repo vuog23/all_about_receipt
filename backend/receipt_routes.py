@@ -53,7 +53,7 @@ def receipt_router(
 ) -> APIRouter:
     router = APIRouter()
     owner_dep = Depends(receipt_owner)
-    # shortcut: one local OCR slot, use the receipt worker for hosted requests.
+    # Limit in-process OCR to one scan at a time per server process.
     scan_slot = asyncio.Lock()
 
     def archive(result: ReceiptScan, owner: bytes, image_digest: bytes, response: Response) -> bool:
