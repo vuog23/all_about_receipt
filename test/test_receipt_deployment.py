@@ -16,6 +16,28 @@ from test.workspace_fixture import ORIGIN, TOKEN, USER
 
 
 class ReceiptDeploymentTests(TestCase):
+    def test_vercel_container_scans_in_process_with_hosted_upload_limit(self):
+        configuration = {"VERCEL": "1", "RECEIPT_OCR_IN_PROCESS": "1", "RECEIPT_WORKER_URL": "",
+                         "RECEIPT_WORKER_TOKEN": "", "RECEIPT_DRAFT_SECRET": "stable-draft-key"}
+        with patch.dict(os.environ, configuration):
+            client = TestClient(create_app(database_url="fixture", supabase_url="https://test.supabase.co",
+                                           supabase_key="fixture", app_origin=ORIGIN),
+                                headers={"Origin": ORIGIN}, cookies={"account_session": TOKEN})
+
+        with (
+            patch("backend.account_db.session_user", return_value=USER),
+            patch("backend.receipt_routes.analyze_receipt", return_value=ReceiptScan(rows=[])) as analyze,
+        ):
+            self.assertIn('content="4000000"', client.get("/scan").text)
+            self.assertEqual(client.post("/api/v1/receipts", content=b"photo", headers={
+                "Content-Type": "image/jpeg", "Content-Length": "4000001",
+            }).status_code, 413)
+            analyze.assert_not_called()
+            scan = client.post("/api/v1/receipts", content=b"photo", headers={"Content-Type": "image/jpeg"})
+            self.assertEqual(scan.status_code, 200)
+            analyze.assert_called_once()
+            self.assertEqual(analyze.call_args.args[0], b"photo")
+
     def test_vercel_requires_remote_worker_and_stable_draft_secret(self):
         with patch.dict(os.environ, {"VERCEL": "1", "RECEIPT_WORKER_URL": "",
                                      "RECEIPT_WORKER_TOKEN": "", "RECEIPT_DRAFT_SECRET": ""}):

@@ -3,6 +3,8 @@
 !ai/**
 !backend/
 !backend/**
+!frontend/
+!frontend/**
 !requirements/
 !requirements/base.txt
 !requirements/ocr.txt
