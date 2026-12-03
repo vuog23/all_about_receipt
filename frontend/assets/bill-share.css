@@ -1,0 +1,31 @@
+.bill-options { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.bill-options legend { font-weight: 700; padding: 0; }
+.bill-choices label {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 4px 10px; border-radius: 9px; overflow-wrap: anywhere;
+}
+.bill-choices label:has(input:checked) { background: #fce6f1; }
+.bill-choices input { accent-color: var(--accent-dark); flex-shrink: 0; }
+.bill-panel { grid-column: 1; grid-row: 3; order: 1; scroll-margin-block: 24px; }
+.bill-panel h3 { margin: 0 0 8px; font-size: 16px; }
+.bill-fields { display: grid; gap: 16px; min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.bill-fields textarea {
+  width: 100%; min-width: 0; min-height: 44px; margin-top: 4px;
+  font: inherit; padding: 8px; border: 1px solid #b68ba4; border-radius: 8px;
+}
+.bill-fields :is(input, textarea):focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.bill-choices { display: flex; flex-wrap: wrap; gap: 4px; }
+#bill-adjustment, .bill-adjustment { margin-block: 5px 10px; color: var(--muted); font-size: 14px; }
+#bill-account { display: inline-block; margin-top: 8px; color: var(--accent-dark); }
+#bill-review { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.bill-share-details { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.bill-share-details small { display: block; margin-top: 4px; color: var(--muted); }
+.record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#bill-review .record-actions, #bill-record-dialog .record-actions { margin-top: 12px; }
+.bill-record-history { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+.bill-record-history .receipt-link small { display: block; color: var(--muted); margin-top: 3px; }
+#bill-record-details { overflow-wrap: anywhere; }
+#bill-record-total { display: block; margin-block: 4px 12px; }
+@media (max-width: 760px) {
+  .bill-panel { grid-column: 1; grid-row: auto; }
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <title>Chi tiêu | Sổ hóa đơn</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=active-nav">
+  <link rel="stylesheet" href="/assets/spending.css?v=spending-overview">
+  <script src="/assets/spending.js?v=daily-portrait" type="module"></script>
+  <script src="/assets/session.js?v=required-auth" type="module"></script>
+  <script src="/assets/payment-notifications.js?v=required-auth" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <nav class="workspace-nav" aria-label="Điều hướng">
+        <a class="nav-icon" href="/" aria-label="Trang chủ" title="Trang chủ"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg></a>
+        <a id="payment-notifications" class="nav-icon" href="/notifications" aria-label="Thông báo" title="Thông báo"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg><span id="payment-notification-count" class="notification-count" aria-hidden="true" hidden></span></a>
+        <a class="nav-icon" href="/scan" aria-label="Quét hóa đơn" title="Quét hóa đơn"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></a>
+        <a class="nav-icon" href="/spending" aria-label="Chi tiêu" title="Chi tiêu" aria-current="page"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></a>
+        <a class="nav-icon" href="/account" aria-label="Tài khoản" title="Tài khoản"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell spending">
+    <header class="intro spending-intro">
+      <div class="page-identity">
+        <h1 class="page-symbol"><span class="visually-hidden">Tổng quan chi tiêu</span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></h1>
+        <p>Xem tiền của bạn đã đi đâu</p>
+      </div>
+      <div class="period-filter" role="group" aria-label="Kỳ chi tiêu">
+        <label class="period" for="spending-month">
+          <span>Tháng</span>
+          <input type="month" id="spending-month" min="0001-01" pattern="[0-9]{4}-(0[1-9]|1[0-2])">
+        </label>
+        <div class="period-presets">
+          <button class="button button-secondary" id="spending-current" type="button" aria-pressed="false">Tháng này</button>
+          <button class="button button-secondary" id="spending-all" type="button" aria-pressed="true">Tất cả</button>
+        </div>
+      </div>
+    </header>
+
+    <p class="feedback spend-status" id="spending-status" role="status">Đang tải dữ liệu chi tiêu…</p>
+    <button class="button button-secondary" id="spending-retry" type="button" hidden>Thử tải lại</button>
+    <section class="panel spending-empty" id="spending-empty" aria-labelledby="empty-title" hidden>
+      <span class="history-symbol" aria-hidden="true"><i class="icon icon-receipt"></i></span>
+      <h2 id="empty-title">Chưa có hóa đơn</h2>
+      <p>Chọn tháng khác hoặc quét và lưu hóa đơn để theo dõi chi tiêu.</p>
+      <a href="/scan" class="button button-primary">Quét hóa đơn</a>
+    </section>
+
+    <div id="spending-data" aria-busy="false" hidden>
+      <p class="feedback" id="spending-partial" data-tone="warning" hidden></p>
+
+      <div class="spending-grid">
+        <section class="panel trend-panel" aria-labelledby="weekly-title">
+          <div class="spending-overview" role="group" aria-label="Tóm tắt chi tiêu">
+            <div>
+              <p id="spending-period"></p>
+              <p>Tổng chi tiêu</p>
+              <strong id="total-spent">—</strong>
+            </div>
+            <div class="receipt-count">
+              <svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg>
+              <strong id="receipt-count">—</strong>
+              <p>Hóa đơn có số tiền</p>
+            </div>
+          </div>
+          <header class="panel-heading trend-heading">
+            <h2 id="weekly-title">Chi tiêu theo tuần</h2>
+            <p id="weekly-description">Các nhóm 7 ngày tính từ đầu tháng (nghìn đồng)</p>
+          </header>
+          <p id="weekly-empty" hidden>Chưa có số tiền để thống kê theo tuần.</p>
+          <ul class="spending-list week-chart" id="weekly-spending" aria-label="Tổng chi theo nhóm ngày"></ul>
+          <p class="chart-detail" id="trend-detail" aria-hidden="true" hidden></p>
+          <p class="chart-note" id="trend-credit-note" hidden>Thanh dưới đường 0 cho biết khoản hoàn vượt khoản chi.</p>
+        </section>
+
+        <section class="panel persona-panel" aria-labelledby="persona-heading">
+          <header class="persona-header">
+            <h2 id="persona-heading"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#sparkles"/></svg>Chân dung chi tiêu</h2>
+            <button class="button button-secondary" id="persona-retry" type="button" hidden>Thử lại</button>
+          </header>
+          <div class="persona-copy" aria-live="polite">
+            <h3 id="persona-title" hidden></h3>
+            <p id="persona-description" hidden></p>
+          </div>
+          <p class="feedback" id="persona-status" role="status"></p>
+          <ul class="spending-list persona-shares" id="persona-shares" aria-label="Tỷ trọng chi tiêu theo danh mục" hidden></ul>
+          <p class="persona-basis" id="persona-basis" hidden>Tỷ trọng theo danh mục sau hoàn tiền, chỉ tính các danh mục còn phát sinh chi.</p>
+        </section>
+
+        <section class="panel category-panel" aria-labelledby="category-title">
+          <header class="panel-heading">
+            <h2 id="category-title">Chi tiêu theo danh mục</h2>
+            <p>Chọn một danh mục để xem số tiền và tỷ trọng.</p>
+          </header>
+          <p id="category-credit-note" hidden>Biểu đồ tròn thể hiện tỷ trọng của các danh mục có chi ròng dương.</p>
+          <p id="category-empty" hidden>Chưa có số tiền để hiển thị biểu đồ.</p>
+          <div class="category-chart" id="category-chart">
+            <div class="category-pie" id="category-pie" aria-hidden="true">
+              <span class="category-core"><strong id="category-count"></strong>Danh mục</span>
+            </div>
+            <ul class="spending-list category-legend" id="category-legend" aria-label="Số tiền và tỷ trọng theo danh mục"></ul>
+          </div>
+          <p class="chart-detail" id="category-detail" aria-hidden="true" hidden></p>
+        </section>
+
+        <section class="panel recent-panel" aria-labelledby="recent-title">
+          <header class="panel-heading recent-heading">
+            <h2 id="recent-title">Giao dịch gần đây</h2>
+            <p>Chọn một giao dịch để xem hóa đơn.</p>
+            <span id="recent-count" class="recent-count" hidden></span>
+          </header>
+          <p id="recent-empty" hidden>Chưa có giao dịch có số tiền xác định.</p>
+          <div id="recent-scroll" class="recent-scroll" role="region" aria-labelledby="recent-title" tabindex="0">
+            <ul class="spending-list recent-list" id="recent-transactions"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

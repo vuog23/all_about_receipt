@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <title>Trang chủ | Sổ hóa đơn</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=active-nav">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script src="/assets/home.js" type="module"></script>
+  <script src="/assets/session.js?v=required-auth" type="module"></script>
+  <script src="/assets/payment-notifications.js?v=required-auth" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <nav class="workspace-nav" aria-label="Điều hướng">
+        <a class="nav-icon" href="/" aria-label="Trang chủ" title="Trang chủ" aria-current="page"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg></a>
+        <a id="payment-notifications" class="nav-icon" href="/notifications" aria-label="Thông báo" title="Thông báo"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg><span id="payment-notification-count" class="notification-count" aria-hidden="true" hidden></span></a>
+        <a class="nav-icon" href="/scan" aria-label="Quét hóa đơn" title="Quét hóa đơn"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></a>
+        <a class="nav-icon" href="/spending" aria-label="Chi tiêu" title="Chi tiêu"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></a>
+        <a class="nav-icon" href="/account" aria-label="Tài khoản" title="Tài khoản"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-copy">
+        <h1 id="home-title">Trang chủ</h1>
+        <p class="home-lead">Ghi lại khoản chi,
+          <br class="home-break"> dễ dàng xem lại</p>
+        <p>Chụp một tấm ảnh để lưu hóa đơn, theo dõi chi tiêu hoặc chia tiền với bạn bè.</p>
+        <a class="button home-scan" href="/scan"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg>Quét hóa đơn</a>
+      </div>
+      <div class="home-art" aria-hidden="true">
+        <div class="home-ticket"><span></span><i></i><i></i><i></i><b></b></div>
+        <div class="home-art-chart"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></div>
+      </div>
+    </section>
+    <section class="home-tools" aria-labelledby="home-tools-title">
+      <h2 id="home-tools-title">Bạn muốn làm gì?</h2>
+      <ul>
+        <li><a href="/scan#history"><span class="home-tile-icon"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#history"/></svg></span><span><strong>Lịch sử</strong><small>Xem hóa đơn và bản chia đã lưu</small></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chevron"/></svg></a></li>
+        <li><a href="/spending"><span class="home-tile-icon"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></span><span><strong>Chi tiêu</strong><small>Xem tiền của bạn đã đi đâu</small></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chevron"/></svg></a></li>
+        <li><a href="/account"><span class="home-tile-icon"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></span><span><strong>Tài khoản</strong><small>Quản lý hồ sơ, bạn bè và mã QR</small></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chevron"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

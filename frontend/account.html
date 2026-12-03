@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <title>Tài khoản | Sổ hóa đơn</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=active-nav">
+  <link rel="stylesheet" href="/assets/account.css?v=centered-sign-in">
+  <script type="module" src="/assets/account.js?v=sign-in-home"></script>
+</head>
+<body>
+  <header class="topbar" id="account-header" hidden>
+    <div class="shell topbar-inner">
+      <nav class="workspace-nav" aria-label="Điều hướng">
+        <a class="nav-icon" href="/" aria-label="Trang chủ" title="Trang chủ"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg></a>
+        <a id="payment-notifications" class="nav-icon" href="/notifications" aria-label="Thông báo" title="Thông báo"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg><span id="payment-notification-count" class="notification-count" aria-hidden="true" hidden></span></a>
+        <a class="nav-icon" href="/scan" aria-label="Quét hóa đơn" title="Quét hóa đơn"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></a>
+        <a class="nav-icon" href="/spending" aria-label="Chi tiêu" title="Chi tiêu"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></a>
+        <a class="nav-icon" href="/account" aria-label="Tài khoản" title="Tài khoản" aria-current="page"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell account">
+    <h1 class="visually-hidden">Tài khoản</h1>
+    <p class="feedback account-status" id="account-status" role="status">Đang tải tài khoản…</p>
+    <button class="button button-secondary" id="account-retry" type="button" hidden>Thử lại</button>
+
+    <section class="auth-layout" id="auth-panel" aria-labelledby="auth-title" hidden>
+      <div class="auth-welcome">
+        <p class="auth-lead">Mang theo sổ hóa đơn của bạn</p>
+        <p>Xem lại hóa đơn trên các thiết bị và chia tiền cùng bạn bè.</p>
+        <div class="auth-art" aria-hidden="true">
+          <span class="auth-ticket"><svg class="glyph" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg><i></i><i></i><i></i></span>
+          <span class="auth-art-people"><svg class="glyph" focusable="false"><use href="/assets/workspace-icons.svg#people"/></svg></span>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="panel-heading"><h2 id="auth-title">Đăng nhập</h2></div>
+        <form id="auth-form" method="post">
+          <fieldset>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <div class="password-field">
+              <label for="account-password">Mật khẩu</label>
+              <div class="password-control">
+                <input id="account-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+                <button type="button" class="icon-button" id="password-toggle" aria-label="Hiện mật khẩu" aria-controls="account-password" title="Hiện mật khẩu">
+                  <svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg?v=account-hub#eye"/></svg>
+                </button>
+              </div>
+              <p class="account-hint" id="password-hint" hidden>Dùng ít nhất 12 ký tự.</p>
+            </div>
+            <button type="submit" class="button button-primary" id="auth-submit">Đăng nhập</button>
+          </fieldset>
+        </form>
+        <div class="auth-divider" aria-hidden="true">hoặc</div>
+        <button type="button" class="button button-secondary" id="google-login">Tiếp tục với Google</button>
+        <button type="button" class="account-text-button" id="toggle-auth">Tạo tài khoản</button>
+        <p class="feedback" id="auth-status" role="status"></p>
+      </div>
+    </section>
+
+    <div class="account-grid" id="member-panel" hidden>
+      <header class="account-identity">
+        <div class="identity-heading">
+          <span class="member-avatar" id="account-avatar" aria-hidden="true"></span>
+          <h2 id="account-greeting"></h2>
+          <button class="icon-button" type="button" id="logout" aria-label="Đăng xuất" title="Đăng xuất"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#logout"/></svg></button>
+        </div>
+        <nav class="account-shortcuts" aria-label="Trong tài khoản">
+          <a href="#qr-title"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#qr"/></svg>QR nhận tiền</a>
+          <a href="#profile-title"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg>Hồ sơ</a>
+          <a href="#friends-title"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#people"/></svg>Bạn bè</a>
+          <a href="#payment-requests-title"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#transfer"/></svg>Yêu cầu nhận được</a>
+        </nav>
+        <p class="feedback" id="logout-status" role="status"></p>
+      </header>
+
+      <section class="panel qr-panel" aria-labelledby="qr-title">
+        <header class="panel-heading"><h2 id="qr-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#qr"/></svg>QR nhận tiền</h2></header>
+        <div id="qr-empty" class="qr-empty">
+          <span class="qr-placeholder" aria-hidden="true"><svg class="glyph" focusable="false"><use href="/assets/workspace-icons.svg#qr"/></svg></span>
+          <p>Thêm tài khoản ngân hàng để tạo mã VietQR của bạn.</p>
+          <a class="button button-secondary" href="#account-bank-bin">Thêm thông tin ngân hàng</a>
+        </div>
+        <div class="receive-qr" id="receive-qr" hidden>
+          <div class="qr-ticket"><img id="my-qr" width="230" height="230" alt="Mã VietQR nhận tiền của bạn"></div>
+          <p>Chia sẻ mã này để nhận tiền vào tài khoản của bạn.</p>
+          <a class="button button-secondary" id="download-qr" download="vietqr-nhan-tien.png"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg?v=account-hub#download"/></svg>Tải mã QR</a>
+        </div>
+        <p class="feedback" id="qr-status" role="status"></p>
+      </section>
+
+      <section class="panel profile-panel" aria-labelledby="profile-title">
+        <header class="panel-heading">
+          <h2 id="profile-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg>Hồ sơ cá nhân</h2>
+        </header>
+        <form id="profile-form" method="post">
+          <fieldset>
+            <label>Tên hiển thị<input name="display_name" required maxlength="80" autocomplete="nickname"></label>
+            <label>Số điện thoại để bạn bè tìm bạn
+              <input name="phone" type="tel" autocomplete="tel" maxlength="32" aria-describedby="phone-help">
+            </label>
+            <p class="account-hint" id="phone-help">Để trống nếu bạn không muốn được tìm thấy qua số điện thoại.</p>
+            <fieldset class="bank-details" aria-describedby="bank-help">
+              <legend>Thông tin nhận tiền</legend>
+              <div class="bank-fields">
+                <label>Mã BIN ngân hàng<input id="account-bank-bin" name="bank_bin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></label>
+                <label>Số tài khoản<input name="bank_account" pattern="[\x21-\x7e]{1,19}" maxlength="19"></label>
+              </div>
+              <p class="account-hint" id="bank-help">Nhập mã BIN 6 số và số tài khoản để tạo VietQR. Bạn bè đã kết nối có thể mở mã này.</p>
+            </fieldset>
+            <button class="button button-primary" type="submit">Lưu hồ sơ</button>
+          </fieldset>
+        </form>
+        <p class="feedback" id="profile-status" role="status"></p>
+      </section>
+
+      <section class="panel friends-panel" aria-labelledby="friends-title">
+        <div class="panel-heading"><h2 id="friends-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#people"/></svg>Bạn bè</h2>
+          <p>Tìm bằng số điện thoại đầy đủ và gửi lời mời kết bạn.</p>
+        </div>
+        <form id="friend-search" method="post">
+          <fieldset class="friend-search-fields">
+            <label>Số điện thoại<input name="phone" type="tel" required maxlength="32" placeholder="0912 345 678"></label>
+            <button class="button button-primary" type="submit">Tìm bạn</button>
+          </fieldset>
+        </form>
+        <p class="feedback" id="search-status" role="status"></p>
+        <ul class="friend-list" id="search-results" aria-label="Kết quả tìm kiếm"></ul>
+        <h3>Kết nối của bạn</h3>
+        <p class="feedback" id="friends-status" role="status"></p>
+        <ul class="friend-list" id="friend-list" aria-label="Kết nối của bạn"></ul>
+      </section>
+
+      <section class="panel payments-panel" aria-labelledby="payment-requests-title">
+        <div class="panel-heading account-heading">
+          <h2 id="payment-requests-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#transfer"/></svg>Yêu cầu chuyển tiền gần đây</h2>
+          <button id="refresh-payment-requests" class="account-text-button icon-button" type="button" aria-label="Tải lại" title="Tải lại"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#refresh"/></svg></button>
+        </div>
+        <p class="feedback" id="payment-requests-status" role="status"></p>
+        <ul class="friend-list" id="payment-requests" aria-labelledby="payment-requests-title"></ul>
+      </section>
+    </div>
+    <dialog id="send-payment-dialog" aria-labelledby="send-payment-title">
+      <div class="panel-heading"><h2 id="send-payment-title">Gửi yêu cầu chuyển tiền</h2><p id="payment-recipient"></p></div>
+      <form id="send-payment-form" method="post">
+        <fieldset>
+          <label>Số tiền (VND)<input name="amount_vnd" type="text" inputmode="numeric" pattern="[0-9]{1,13}" maxlength="13" required autofocus></label>
+          <label>Ghi chú chuyển khoản<input name="note" type="text" maxlength="25" aria-describedby="payment-note-help"></label>
+          <p class="account-hint" id="payment-note-help">Tối đa 25 ký tự. Dùng chữ, số, dấu cách hoặc . , / -. Mã QR hiển thị ghi chú không dấu.</p>
+          <div class="friend-actions">
+            <button id="cancel-payment" class="button button-secondary" type="button">Hủy</button>
+            <button class="button button-primary" type="submit">Gửi yêu cầu</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="feedback" id="send-payment-status" role="status"></p>
+    </dialog>
+  </main>
+  <dialog id="friend-qr-dialog" aria-labelledby="friend-qr-title">
+    <div class="panel-heading"><h2 id="friend-qr-title">QR nhận tiền</h2>
+      <p id="friend-qr-details" hidden></p>
+      <p>Kiểm tra tên người nhận trong ứng dụng ngân hàng trước khi xác nhận.</p>
+    </div>
+    <div class="receive-qr">
+      <img id="friend-qr" width="230" height="230" alt="Mã VietQR nhận tiền của bạn bè" hidden>
+      <a id="download-friend-qr" class="button button-secondary" download="vietqr-chuyen-tien.png" hidden>Tải mã QR</a>
+    </div>
+    <p class="feedback" id="friend-qr-status" role="status"></p>
+    <form method="dialog"><button class="button button-secondary">Đóng</button></form>
+  </dialog>
+</body>
+</html>

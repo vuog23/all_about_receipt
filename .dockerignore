@@ -1,0 +1,9 @@
+*
+!ai/
+!ai/**
+!backend/
+!backend/**
+!requirements/
+!requirements/base.txt
+!requirements/ocr.txt
+**/__pycache__/

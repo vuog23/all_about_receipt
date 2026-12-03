@@ -1,0 +1,3 @@
+-r ocr.txt
+coverage==7.18.0
+playwright==1.65.2

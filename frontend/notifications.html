@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <title>Thông báo | Sổ hóa đơn</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=active-nav">
+  <link rel="stylesheet" href="/assets/notifications.css?v=workspace-width">
+  <script src="/assets/payment-notifications.js?v=required-auth" type="module"></script>
+  <script src="/assets/session.js?v=required-auth" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <nav class="workspace-nav" aria-label="Điều hướng">
+        <a class="nav-icon" href="/" aria-label="Trang chủ" title="Trang chủ"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg></a>
+        <a id="payment-notifications" class="nav-icon" href="/notifications" aria-label="Thông báo" title="Thông báo" aria-current="page"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg><span id="payment-notification-count" class="notification-count" aria-hidden="true" hidden></span></a>
+        <a class="nav-icon" href="/scan" aria-label="Quét hóa đơn" title="Quét hóa đơn"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></a>
+        <a class="nav-icon" href="/spending" aria-label="Chi tiêu" title="Chi tiêu"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></a>
+        <a class="nav-icon" href="/account" aria-label="Tài khoản" title="Tài khoản"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell notifications">
+    <header class="intro">
+      <h1 class="page-symbol"><span class="visually-hidden">Thông báo</span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg></h1>
+      <p>Xem yêu cầu chuyển tiền từ bạn bè</p>
+    </header>
+    <section id="notification-inbox" class="panel inbox" aria-label="Yêu cầu chuyển tiền">
+      <div class="inbox-controls">
+        <div class="inbox-filters" role="group" aria-label="Lọc thông báo">
+          <button id="notification-all" class="button" type="button" aria-pressed="true">Tất cả</button>
+          <button id="notification-unread" class="button" type="button" aria-pressed="false">Chưa đọc</button>
+        </div>
+        <button id="notification-refresh" class="button button-secondary icon-button" type="button" aria-label="Tải lại thông báo" title="Tải lại thông báo"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#refresh"/></svg></button>
+      </div>
+      <div id="notification-state" class="inbox-state">
+        <span class="history-symbol"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg></span>
+        <p id="notification-status" class="feedback" role="status">Đang tải thông báo…</p>
+      </div>
+      <ul id="notification-list" class="notification-list" aria-label="Yêu cầu chuyển tiền"></ul>
+    </section>
+  </main>
+</body>
+</html>

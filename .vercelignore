@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+.artifacts/
+.ruff_cache/
+.coverage*
+**/__pycache__/
+.tours/
+docs/
+notebooks/
+supabase/
+test/
+Dockerfile.ocr
+.dockerignore
+requirements/ocr.txt
+requirements/dev.txt

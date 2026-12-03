@@ -1,0 +1,32 @@
+# Local credentials and deployment metadata
+.env
+.env.*
+!.env.example
+/.vercel/
+*.pem
+*.key
+
+# Python environments, tool caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local browser runs and notebook checkpoints
+/.artifacts/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+docs/
+notebooks/

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Spending personality",
+  "description": "Follow actual receipt totals from the spending page to the chart and automatically generated GPT-6 Luna profile.",
+  "steps": [
+    {
+      "file": "frontend/spending.html",
+      "pattern": "<section class=\"panel persona-panel\"",
+      "title": "The spending profile card",
+      "description": "The card is next to the spending summary on wider screens. It shows percentage bars while GPT-6 Luna comes up with a playful nickname and one-line joke."
+    },
+    {
+      "file": "backend/spending.py",
+      "line": 66,
+      "title": "Aggregate the selected period",
+      "description": "The spending summary uses the owner’s saved receipts, the existing VND conversion, and refunds. The profile includes receipts beyond the recent list’s display limit."
+    },
+    {
+      "file": "ai/persona/spending.py",
+      "pattern": "def spending_pattern(",
+      "title": "Select and round the categories",
+      "description": "Positive net categories supply the denominator. Rank up to three named tags and group the remaining share under Khác. Distribute fractional rounding units so the bars add to 100%."
+    },
+    {
+      "file": "frontend/assets/spending-persona.js",
+      "pattern": "export function renderPersona(",
+      "title": "Keep the chart tied to the filter",
+      "description": "Switching month clears the previous description and aborts any pending browser request. The chart remains visible if creating a description fails."
+    },
+    {
+      "file": "backend/main.py",
+      "line": 168,
+      "title": "Generate from the owner’s data",
+      "description": "The POST route checks the origin and uses the same owner and month lookup as the spending summary. It reads the current spending before calling the model."
+    },
+    {
+      "file": "ai/persona/spending.py",
+      "pattern": "def generate_profile(",
+      "title": "Give the model only the leading tags",
+      "description": "Send category labels and percentage shares to get a title and one short description in Vietnamese. The prompt asks the model to describe the selected period and avoid guessing personal traits."
+    },
+    {
+      "file": "ai/openai_responses.py",
+      "line": 17,
+      "title": "Validate the model response",
+      "description": "The profile and bill split use the same GPT-6 Luna request code. The response must match the requested schema before the browser receives it."
+    },
+    {
+      "file": "test/test_spending_persona.py",
+      "line": 48,
+      "title": "Check the inputs and fallback",
+      "description": "The integration test covers the 65%, 20%, 10%, and 5% case. The surrounding tests cover no usable tags, missing credentials, invalid output, and rounding."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6fa">
+  <meta name="receipt-upload-limit" content="RECEIPT_UPLOAD_LIMIT">
+  <title>Quét hóa đơn | Sổ hóa đơn</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=active-nav">
+  <link rel="stylesheet" href="/assets/bill-share.css?v=receipt-copy">
+  <script src="/assets/app.js?v=receipt-copy" type="module"></script>
+  <script src="/assets/session.js?v=required-auth" type="module"></script>
+  <script src="/assets/payment-notifications.js?v=required-auth" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <nav class="workspace-nav" aria-label="Điều hướng">
+        <a class="nav-icon" href="/" aria-label="Trang chủ" title="Trang chủ"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg></a>
+        <a id="payment-notifications" class="nav-icon" href="/notifications" aria-label="Thông báo" title="Thông báo"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#bell"/></svg><span id="payment-notification-count" class="notification-count" aria-hidden="true" hidden></span></a>
+        <a class="nav-icon" href="/scan" aria-label="Quét hóa đơn" title="Quét hóa đơn" aria-current="page"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></a>
+        <a class="nav-icon" href="/spending" aria-label="Chi tiêu" title="Chi tiêu"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#chart"/></svg></a>
+        <a class="nav-icon" href="/account" aria-label="Tài khoản" title="Tài khoản"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#user"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell scan-workspace">
+    <header class="intro">
+      <h1 class="page-symbol"><span class="visually-hidden">Quét hóa đơn</span><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#scan"/></svg></h1>
+      <p>Ghi lại khoản chi từ hóa đơn của bạn</p>
+    </header>
+
+    <div class="workspace">
+      <section id="scanner" class="panel scan-panel" aria-labelledby="scan-title">
+        <h2 id="scan-title" class="visually-hidden">Ảnh hóa đơn</h2>
+        <input id="camera-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" capture="environment" hidden>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" hidden>
+        <div id="drop-zone" class="drop-zone">
+          <div id="upload-placeholder" class="placeholder">
+            <div class="scan-art" aria-hidden="true">
+              <span class="corner top-left"></span><span class="corner top-right"></span>
+              <span class="corner bottom-left"></span><span class="corner bottom-right"></span>
+              <span class="paper"><i></i><i></i><i></i><b></b></span>
+            </div>
+            <div class="scan-copy"><strong>Thêm ảnh hóa đơn</strong><p>Chụp rõ tên món, giá và tổng tiền. Bạn cũng có thể kéo ảnh vào đây.</p></div>
+          </div>
+          <button id="preview-open" class="preview-open" type="button"
+            aria-label="Xem ảnh hóa đơn" aria-haspopup="dialog" hidden>
+            <img id="preview" class="preview" alt="Ảnh hóa đơn đã chọn">
+            <span>Xem ảnh hóa đơn</span>
+          </button>
+        </div>
+        <p id="selection" class="selection" hidden></p>
+        <div class="source-actions">
+          <button id="camera-button" class="button button-primary" type="button"><i class="icon icon-camera" aria-hidden="true"></i>Chụp ảnh</button>
+          <button id="file-button" class="button button-secondary" type="button"><i class="icon icon-upload" aria-hidden="true"></i>Chọn tệp</button>
+        </div>
+        <div class="file-footer">
+          <span>JPEG, PNG, WebP, AVIF · Tối đa 20 MB</span>
+        </div>
+        <div id="submit-area" class="submit-area" hidden>
+          <button id="scan-button" class="button button-primary" type="button" disabled>Quét hóa đơn</button>
+        </div>
+        <p id="scan-status" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="panel result-panel" aria-labelledby="result-title" tabindex="-1" hidden>
+        <div class="panel-heading result-heading">
+          <div><h2 id="result-title"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#receipt"/></svg>Chi tiết hóa đơn</h2><p id="result-summary" role="status"></p></div>
+          <div class="record-actions">
+            <button id="edit-receipt" class="button button-secondary icon-button" type="button" hidden aria-label="Chỉnh sửa" title="Chỉnh sửa"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#edit"/></svg></button>
+            <button id="remove-receipt" class="button button-secondary icon-button" type="button" hidden aria-label="Xóa hóa đơn" title="Xóa hóa đơn"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#trash"/></svg></button>
+          </div>
+        </div>
+        <dl id="result-amounts" class="result-amounts" hidden>
+          <div><dt>Tạm tính</dt><dd id="result-subtotal"></dd></div>
+          <div><dt>Thuế / VAT</dt><dd id="result-tax"></dd></div>
+          <div>
+            <dt>Tổng thanh toán</dt>
+            <dd><strong id="result-total" class="amount"></strong><p id="result-total-vnd" hidden></p></dd>
+          </div>
+        </dl>
+        <dl id="result-fields" class="result-fields" hidden></dl>
+        <ul id="result-items" class="result-items" aria-label="Các mục trên hóa đơn" hidden></ul>
+        <section id="result-note" class="result-note" aria-labelledby="result-note-title" hidden>
+          <h3 id="result-note-title">Ghi chú</h3>
+          <p id="result-note-text"></p>
+        </section>
+        <p id="result-validation" class="feedback" hidden></p>
+        <p id="result-edit-status" class="feedback" role="status"></p>
+        <details id="result-ocr" hidden>
+          <summary>Chữ trên hóa đơn</summary>
+          <pre id="result-rows"></pre>
+        </details>
+        <div id="result-actions" class="source-actions" hidden>
+          <button id="archive-receipt" class="button button-primary" type="button">Lưu hóa đơn</button>
+          <button id="share-receipt" class="button button-secondary" type="button">Chia hóa đơn</button>
+        </div>
+        <p id="result-action-status" class="feedback" role="status"></p>
+      </section>
+
+      <section id="bill-panel" class="panel bill-panel" aria-labelledby="bill-title" hidden>
+        <div class="panel-heading result-heading">
+          <div><h2 id="bill-title" tabindex="-1">Chia hóa đơn</h2><p>Chọn bạn bè cùng chia hóa đơn này.</p></div>
+          <button id="bill-back" class="button button-secondary icon-button" type="button" aria-label="Quay lại" title="Quay lại"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#back"/></svg></button>
+        </div>
+        <form id="bill-form">
+          <fieldset id="bill-fields" class="bill-fields">
+            <fieldset class="bill-options">
+              <legend>Người chia tiền</legend>
+              <div id="bill-members" class="bill-choices"></div>
+              <p id="bill-members-status" class="feedback" role="status"></p>
+              <a id="bill-account" href="/account" hidden>Mở Tài khoản</a>
+              <button id="bill-retry-members" class="button button-secondary" type="button" hidden>Tải lại bạn bè</button>
+            </fieldset>
+            <div id="bill-description" hidden>
+              <label for="bill-prompt">Ai đã gọi hoặc chia sẻ mục nào?</label>
+              <textarea id="bill-prompt" rows="3" maxlength="2400" required
+                placeholder="Ví dụ: Minh gọi phở bò, Nam gọi phở gà. Cả hai chia chả giò."></textarea>
+              <button id="bill-suggest" class="button button-primary" type="submit">Xem cách chia</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="bill-status" class="feedback" role="status" tabindex="-1"></p>
+        <section id="bill-review" aria-labelledby="bill-review-title" hidden>
+          <h3 id="bill-review-title" tabindex="-1">Kiểm tra trước khi gửi</h3>
+          <ul id="bill-shares" class="result-items"></ul>
+          <p id="bill-adjustment"></p>
+          <div class="record-actions">
+            <button id="bill-save" class="button button-secondary" type="button">Lưu bản chia</button>
+            <button id="bill-send" class="button button-primary" type="button">Gửi yêu cầu chuyển tiền</button>
+          </div>
+        </section>
+      </section>
+
+      <aside id="history" class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-heading">
+          <h2 id="history-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#history"/></svg>Hóa đơn gần đây</h2>
+        </div>
+        <div id="history-empty" class="history-empty">
+          <span class="history-symbol" aria-hidden="true"><i class="icon icon-receipt"></i></span>
+          <strong>Chưa có hóa đơn</strong>
+          <p>Lưu hóa đơn sau khi quét để xem lại tại đây.</p>
+        </div>
+        <ul id="history-list" class="history-list" aria-label="Hóa đơn đã lưu" hidden></ul>
+        <p id="history-status" class="feedback" role="status"></p>
+        <button id="history-retry" type="button" class="button button-secondary" hidden>Thử tải lại</button>
+        <section class="bill-record-history" aria-labelledby="bill-history-title">
+          <div class="panel-heading"><h2 id="bill-history-title" tabindex="-1"><svg class="glyph section-icon" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#people"/></svg>Bản chia đã lưu</h2></div>
+          <p id="bill-history-status" class="feedback" role="status"></p>
+          <ul id="bill-history-list" class="history-list" aria-label="Bản chia đã lưu"></ul>
+          <a id="bill-history-account" class="button button-secondary" href="/account" hidden>Mở Tài khoản</a>
+          <button id="bill-history-retry" class="button button-secondary" type="button" hidden>Tải lại bản chia</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="bill-record-dialog" aria-labelledby="bill-record-title">
+    <div class="panel-heading"><h2 id="bill-record-title">Chi tiết bản chia</h2></div>
+    <p id="bill-record-status" class="feedback" role="status"></p>
+    <div id="bill-record-details" hidden>
+      <p id="bill-record-merchant"></p>
+      <strong id="bill-record-total" class="amount"></strong>
+      <ul id="bill-record-shares" class="result-items" aria-label="Các phần tiền đã lưu"></ul>
+      <p id="bill-record-adjustment" class="bill-adjustment"></p>
+    </div>
+    <div class="record-actions">
+      <button id="bill-record-close" class="button button-secondary" type="button" autofocus>Đóng</button>
+      <button id="bill-record-remove" class="button button-secondary" type="button" hidden>Xóa bản chia</button>
+    </div>
+  </dialog>
+
+  <dialog id="remove-record-dialog" aria-labelledby="remove-record-title" aria-describedby="remove-record-message">
+    <div class="panel-heading">
+      <h2 id="remove-record-title"></h2>
+      <p id="remove-record-message"></p>
+    </div>
+    <form id="remove-record-form">
+      <div class="record-actions">
+        <button id="remove-record-cancel" class="button button-secondary" type="button" autofocus>Hủy</button>
+        <button id="remove-record-submit" class="button button-primary" type="submit">Xóa</button>
+      </div>
+      <p id="remove-record-status" class="feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="receipt-editor" aria-labelledby="receipt-editor-title">
+    <div class="panel-heading"><h2 id="receipt-editor-title">Chỉnh sửa hóa đơn</h2></div>
+    <form id="receipt-edit-form">
+      <fieldset id="receipt-edit-fields">
+        <div class="editor-grid">
+          <label class="editor-wide">Cửa hàng<input name="merchant_name" maxlength="240" autofocus></label>
+          <label>Ngày giao dịch<input name="transaction_date" type="date"></label>
+          <label>Giờ giao dịch<input name="transaction_time" type="time"></label>
+          <label>Loại tiền<input name="currency" pattern="[A-Za-z]{3}" maxlength="3" placeholder="VND"></label>
+          <label>Phân loại<select name="tag"></select></label>
+          <label>Tạm tính<input name="subtotal_amount" type="number" step="any"></label>
+          <label>Thuế / VAT<input name="tax_amount" type="number" step="any"></label>
+          <label class="editor-wide">Tổng thanh toán<input name="total_amount" type="number" step="any"></label>
+        </div>
+        <h3>Các mục trên hóa đơn</h3>
+        <div id="receipt-edit-items"></div>
+        <button id="receipt-add-item" type="button" class="button button-secondary">Thêm mục</button>
+        <label class="editor-note">Ghi chú<textarea name="notes" maxlength="4000" rows="4"></textarea></label>
+        <div class="source-actions">
+          <button id="receipt-edit-cancel" type="button" class="button button-secondary">Hủy</button>
+          <button id="receipt-edit-submit" type="submit" class="button button-primary">Lưu thay đổi</button>
+        </div>
+      </fieldset>
+      <p id="receipt-edit-feedback" class="feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
+    <div class="panel-heading result-heading">
+      <h2 id="image-viewer-title">Xem ảnh hóa đơn</h2>
+      <button id="image-viewer-close" class="button button-secondary icon-button" type="button" autofocus aria-label="Đóng" title="Đóng"><svg class="glyph" aria-hidden="true" focusable="false"><use href="/assets/workspace-icons.svg#close"/></svg></button>
+    </div>
+    <div class="image-zoom-controls" role="group" aria-label="Thu phóng ảnh">
+      <button id="image-zoom-out" class="button button-secondary zoom-step" type="button" aria-label="Thu nhỏ">−</button>
+      <output id="image-zoom-level" aria-label="Mức thu phóng">100%</output>
+      <button id="image-zoom-in" class="button button-secondary zoom-step" type="button" aria-label="Phóng to">+</button>
+      <button id="image-zoom-reset" class="button button-secondary" type="button">Vừa khung</button>
+    </div>
+    <div id="image-viewer-frame" class="image-viewer-frame" role="region"
+      aria-label="Ảnh hóa đơn có thể cuộn" tabindex="0">
+      <div class="image-viewer-stage"><img id="image-viewer-photo" alt="Ảnh gốc của hóa đơn"></div>
+    </div>
+  </dialog>
+
+  <dialog id="camera-dialog" aria-labelledby="camera-title">
+    <div class="panel-heading">
+      <h2 id="camera-title">Chụp hóa đơn</h2>
+      <p id="camera-status" role="status"></p>
+    </div>
+    <video id="camera-video" autoplay playsinline muted hidden></video>
+    <div class="source-actions">
+      <button id="camera-cancel" class="button button-secondary" type="button">Đóng</button>
+      <button id="camera-snapshot" class="button button-primary" type="button" disabled>Chụp ảnh</button>
+    </div>
+  </dialog>
+</body>
+</html>

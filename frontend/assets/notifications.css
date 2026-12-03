@@ -1,0 +1,44 @@
+.notifications { padding-bottom: 48px; }
+.inbox { padding: 0; }
+.inbox-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 19px; border-bottom: 1px solid var(--line);
+}
+.inbox-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+.inbox-filters .button { min-height: 44px; color: var(--muted); background: transparent; }
+.inbox-filters [aria-pressed="true"] { background: var(--wash); color: var(--accent-dark); }
+.inbox-filters .button:hover { color: var(--accent-dark); }
+#notification-refresh[aria-disabled="true"] { opacity: .62; }
+.inbox-state { display: grid; justify-items: center; gap: 10px; padding: 40px 18px; text-align: center; }
+.inbox-state .feedback { margin: 0; }
+.notification-list { list-style: none; margin: 0; padding: 7px 12px; }
+.notification-list:empty { display: none; }
+.notification-list li + li { border-top: 1px solid var(--line); }
+.notification-entry {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, max-content);
+  align-items: start; gap: 12px; padding: 16px 12px; border-radius: 13px;
+  color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.notification-entry[data-unread] { background: #fff7fb; }
+.notification-entry:hover { background: var(--wash); }
+.notification-entry:focus-visible { outline-offset: -3px; }
+.notification-avatar {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 14px 14px 14px 5px; color: var(--accent-dark); background: #f8dce9; font-weight: 750;
+}
+.notification-details, .notification-value { display: grid; gap: 4px; }
+.notification-note { font-size: 14px; }
+.notification-details time { font-size: 12px; color: var(--muted); }
+.notification-value { justify-items: end; text-align: end; font-variant-numeric: tabular-nums; }
+.notification-unread { color: var(--accent-dark); font-size: 12px; font-weight: 700; }
+.notification-unread::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px;
+  border-radius: 50%; background: var(--accent); vertical-align: .08em;
+}
+@media (max-width: 480px) {
+  .inbox-controls { padding-inline: 12px; }
+  .notification-list { padding-inline: 6px; }
+  .notification-entry { grid-template-columns: auto minmax(0, 1fr) minmax(0, 31%); gap: 8px; padding: 14px 8px; }
+  .notification-avatar { width: 36px; height: 36px; }
+  .notification-value strong { font-size: 14px; }
+}

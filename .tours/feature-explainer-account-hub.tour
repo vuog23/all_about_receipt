@@ -1,0 +1,49 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Account hub",
+  "description": "Trace sign-in, the member welcome, receiving QR codes, and incoming requests.",
+  "steps": [
+    {
+      "file": "frontend/account.html",
+      "pattern": "<section class=\"auth-layout\"",
+      "title": "Start with the signed-out view",
+      "description": "The sign-in and signup form uses the existing email and Google routes. The password reveal control changes how the local field displays its value."
+    },
+    {
+      "file": "frontend/assets/account.js",
+      "pattern": "async function initialize(",
+      "title": "Load the right account state",
+      "description": "The account API determines whether the browser sees the guest form or member tools. The page reports loading errors before showing either state."
+    },
+    {
+      "file": "frontend/assets/account.js",
+      "pattern": "function showProfile(",
+      "title": "Render the name and receiving QR",
+      "description": "The profile populates the welcome message, initial, settings fields, and receiving QR. Saving a name updates the greeting immediately."
+    },
+    {
+      "file": "frontend/account.html",
+      "pattern": "<section class=\"panel qr-panel\"",
+      "title": "Set up a receiving QR",
+      "description": "The empty state points directly to the bank details field. When the profile has bank details, the card shows a QR with a download action."
+    },
+    {
+      "file": "frontend/assets/account.js",
+      "pattern": "function renderFriends(",
+      "title": "Connect with friends",
+      "description": "The list keeps each person’s name, relationship status, and available actions together."
+    },
+    {
+      "file": "frontend/assets/account.js",
+      "pattern": "async function loadPaymentRequests(",
+      "title": "Open an incoming request",
+      "description": "A notification link focuses the matching request and marks it as read. The row keeps the sender, amount, and action to open its QR together."
+    },
+    {
+      "file": "test/browser_accounts.py",
+      "pattern": "def main(",
+      "title": "Verify the complete flow",
+      "description": "The Chrome check covers the guest and member screens, including password reveal, profile setup, friend invitations, QR delivery, and sign-out."
+    }
+  ]
+}

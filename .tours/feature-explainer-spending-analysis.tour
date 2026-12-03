@@ -1,0 +1,49 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Spending analysis dashboard",
+  "description": "Follow a period selection into totals, charts, and receipt details.",
+  "steps": [
+    {
+      "file": "frontend/spending.html",
+      "pattern": "<div class=\"period-filter\"",
+      "title": "Choose the time period",
+      "description": "Use the month picker for a specific month, or the two presets for the current month and all time. The current-month shortcut follows local Vietnamese time."
+    },
+    {
+      "file": "frontend/assets/spending.js",
+      "pattern": "async function loadSpending(",
+      "title": "Keep the previous layout during loading",
+      "description": "The dashboard keeps the previous period label and totals in place while the next request loads. Busy content is dimmed and inactive. An aborted request cannot update the selected period."
+    },
+    {
+      "file": "backend/spending.py",
+      "pattern": "def summarize_spending(",
+      "title": "Use the same receipt totals",
+      "description": "The backend groups the current owner’s saved receipt totals by week, month, and category. It keeps refunds in the calculation and reports amounts that could not be converted."
+    },
+    {
+      "file": "frontend/assets/spending-charts.js",
+      "pattern": "export function renderTrend(",
+      "title": "Compare spending and refunds",
+      "description": "The tallest positive and negative totals define the shared scale. Bars for net refunds extend below zero. Chart buttons expose the exact amounts with mouse, touch, and keyboard."
+    },
+    {
+      "file": "frontend/assets/spending-persona.js",
+      "pattern": "export function renderPersona(",
+      "title": "Read the profile beside the trend",
+      "description": "The category bars render immediately. The optional description appears when the selected period’s model request finishes."
+    },
+    {
+      "file": "frontend/assets/spending-charts.js",
+      "pattern": "export function renderCategories(",
+      "title": "Connect a slice to its category",
+      "description": "The ring counts positive-net categories. The legend keeps the tag icon, label, and amount adjacent and also lists categories with net refunds."
+    },
+    {
+      "file": "frontend/assets/spending.js",
+      "pattern": "function renderRecent(",
+      "title": "Open the receipt behind a transaction",
+      "description": "The transaction list shows the merchant, date, category, and amount. Each row links to the individual receipt, including its full notes and scan details."
+    }
+  ]
+}
