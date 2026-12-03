@@ -91,7 +91,7 @@ Hóa đơn ngoại tệ giữ nguyên số tiền gốc và lưu thêm số ti�
 | Tệp | Môi trường sử dụng |
 | --- | --- |
 | [requirements.txt](requirements.txt) | Web trên Vercel hoặc web kết nối dịch vụ OCR từ xa. Dùng OpenCV bản headless. |
-| [requirements/base.txt](requirements/base.txt) | Phụ thuộc dùng chung của web và OCR. |
+| [requirements/base.txt](requirements/base.txt) | Phụ thuộc nền cho bản OCR. Giữ phiên bản dùng chung đồng bộ với `requirements.txt`, vì Vercel đọc danh sách trực tiếp từ tệp ở thư mục gốc. |
 | [requirements/ocr.txt](requirements/ocr.txt) | OCR tại máy, notebook và dịch vụ CPU. |
 | [requirements/dev.txt](requirements/dev.txt) | OCR cùng công cụ đo độ bao phủ và kiểm thử trình duyệt. |
 

@@ -1,3 +1,9 @@
-# Default web runtime, including the Vercel deployment.
--r requirements/base.txt
+# Vercel reads this file directly. Keep shared versions aligned with requirements/base.txt.
+numpy>=1.24,<2.4
+Pillow>=11.3,<14
+fastapi==0.165.0
+uvicorn==0.55.0
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+httpx==0.29.0
 opencv-contrib-python-headless==4.10.0.84
